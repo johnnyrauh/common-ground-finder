@@ -25,6 +25,8 @@ jobs:
         with:
           node-version: 24
           cache: npm
+      # Pinned to match local dev: npm versions disagree on this lockfile's optional peer deps.
+      - run: npm install -g npm@11.6.2
       - run: npm ci
       - name: Smoke evals
         run: npm run eval
@@ -48,6 +50,8 @@ jobs:
         with:
           node-version: 24
           cache: npm
+      # Pinned to match local dev: npm versions disagree on this lockfile's optional peer deps.
+      - run: npm install -g npm@11.6.2
       - run: npm ci
       - name: Full evals
         run: npm run eval:full
